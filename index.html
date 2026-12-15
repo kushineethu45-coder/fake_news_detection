@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <h2>Fake News Prediction</h2>
+
+        <div class="theme-toggle">
+            <input type="checkbox" id="darkMode" checked>
+            <label for="darkMode">Dark Mode</label>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <h1>Check if news is real or fake!</h1>
+
+        <form method="POST" action="/">
+            <textarea name="news"
+                placeholder="Enter the news here..."
+                required>{{ news or '' }}</textarea>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if error %}
+            <h3 class="error">{{ error }}</h3>
+        {% endif %}
+
+        {% if result %}
+        <section class="result">
+
+            <h2>{{ result }}</h2>
+
+            <div class="progress-container">
+                <div class="progress-bar"
+                     style="width: {{ confidence }}%;">
+                </div>
+            </div>
+
+            <p class="percentage">
+                The model is {{ confidence }}% confident in this prediction.
+            </p>
+
+            <div class="feedback-buttons">
+                <button type="button" class="real-button">Real</button>
+                <button type="button" class="fake-button">Fake</button>
+            </div>
+
+        </section>
+        {% endif %}
+
+    </main>
+
+    <script>
+        const toggle = document.getElementById("darkMode");
+
+        toggle.addEventListener("change", function () {
+            document.body.classList.toggle("light-mode", !this.checked);
+        });
+    </script>
+
+</body>
+</html>
